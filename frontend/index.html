@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHeart - Cardiovascular Risk Screening & Awareness System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        <path d="M12 5v14"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">SmartHeart</span>
+                    <span class="brand-tag">Cardiovascular Risk Screening</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#screening" class="nav-link">Risk Screening</a>
+                <a href="#models" class="nav-link">Model Information</a>
+                <a href="#history" class="nav-link">Assessment History</a>
+                <a href="#awareness" class="nav-link">Health Awareness</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#screening" class="btn btn-primary btn-sm">Start Screening</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+        <!-- Hero / Banner Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="badge badge-accent">
+                        <span class="pulse-dot"></span>
+                        Zeroth Review Prototype • ML Model-Based
+                    </div>
+                    <h1 class="hero-title">Cardiovascular Risk Screening & Awareness System</h1>
+                    <p class="hero-subtitle">
+                        An intelligent, data-driven health screening tool powered by real machine learning trained on over 68,000 physiological records. Evaluate cardiovascular risk indicators in seconds.
+                    </p>
+
+                    <div class="disclaimer-alert-box">
+                        <div class="disclaimer-icon">⚠️</div>
+                        <div class="disclaimer-text">
+                            <strong>Screening & Awareness Tool Only:</strong> SmartHeart is designed strictly for risk factor screening and health education. It is <strong>NOT</strong> a clinical diagnosis tool, AI doctor, or medical treatment system.
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#screening" class="btn btn-primary btn-lg">Launch Risk Screening</a>
+                        <a href="#models" class="btn btn-outline btn-lg">Explore ML Pipeline</a>
+                    </div>
+                </div>
+
+                <div class="hero-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-records">68,637</div>
+                        <div class="stat-label">Cleaned Kaggle Records</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-model">XGBoost</div>
+                        <div class="stat-label">Best Classifier Model</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-accuracy">73.66%</div>
+                        <div class="stat-label">Test Evaluation Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Physiological Parameters</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Health Parameter Form Section -->
+        <section id="screening" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Health Parameter Input Form</h2>
+                <p class="section-desc">Enter valid physiological and lifestyle parameters to compute the model risk assessment.</p>
+            </div>
+
+            <div class="preset-demo-bar">
+                <span class="preset-title">⚡ Faculty Demo Quick Presets:</span>
+                <button type="button" class="btn btn-secondary btn-xs" id="preset-low-risk">Load Low Risk Sample</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="preset-high-risk">Load High Risk Sample</button>
+            </div>
+
+            <div class="card form-card">
+                <form id="screening-form" novalidate>
+                    <div class="form-grid">
+                        
+                        <!-- Age -->
+                        <div class="form-group">
+                            <label for="age" class="form-label">Age (Years) <span class="required">*</span></label>
+                            <input type="number" id="age" name="age" class="form-control" min="18" max="100" placeholder="e.g. 52" required>
+                            <span class="error-msg" id="err-age"></span>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="form-group">
+                            <label for="gender" class="form-label">Gender <span class="required">*</span></label>
+                            <select id="gender" name="gender" class="form-control" required>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                            </select>
+                        </div>
+
+                        <!-- Height -->
+                        <div class="form-group">
+                            <label for="height" class="form-label">Height (cm) <span class="required">*</span></label>
+                            <input type="number" id="height" name="height" class="form-control" min="100" max="230" placeholder="e.g. 168" required>
+                            <span class="error-msg" id="err-height"></span>
+                        </div>
+
+                        <!-- Weight -->
+                        <div class="form-group">
+                            <label for="weight" class="form-label">Weight (kg) <span class="required">*</span></label>
+                            <input type="number" id="weight" name="weight" class="form-control" min="30" max="220" step="0.1" placeholder="e.g. 74" required>
+                            <span class="error-msg" id="err-weight"></span>
+                        </div>
+
+                        <!-- Systolic BP -->
+                        <div class="form-group">
+                            <label for="ap_hi" class="form-label">Systolic BP (ap_hi mmHg) <span class="required">*</span></label>
+                            <input type="number" id="ap_hi" name="ap_hi" class="form-control" min="70" max="240" placeholder="e.g. 130" required>
+                            <span class="form-hint">Normal &lt; 120 mmHg</span>
+                            <span class="error-msg" id="err-ap_hi"></span>
+                        </div>
+
+                        <!-- Diastolic BP -->
+                        <div class="form-group">
+                            <label for="ap_lo" class="form-label">Diastolic BP (ap_lo mmHg) <span class="required">*</span></label>
+                            <input type="number" id="ap_lo" name="ap_lo" class="form-control" min="40" max="180" placeholder="e.g. 85" required>
+                            <span class="form-hint">Normal &lt; 80 mmHg</span>
+                            <span class="error-msg" id="err-ap_lo"></span>
+                        </div>
+
+                        <!-- Cholesterol -->
+                        <div class="form-group">
+                            <label for="cholesterol" class="form-label">Cholesterol Level <span class="required">*</span></label>
+                            <select id="cholesterol" name="cholesterol" class="form-control" required>
+                                <option value="1">1 - Normal</option>
+                                <option value="2">2 - Above Normal</option>
+                                <option value="3">3 - Well Above Normal</option>
+                            </select>
+                        </div>
+
+                        <!-- Glucose -->
+                        <div class="form-group">
+                            <label for="gluc" class="form-label">Glucose Level <span class="required">*</span></label>
+                            <select id="gluc" name="gluc" class="form-control" required>
+                                <option value="1">1 - Normal</option>
+                                <option value="2">2 - Above Normal</option>
+                                <option value="3">3 - Well Above Normal</option>
+                            </select>
+                        </div>
+
+                        <!-- Smoking -->
+                        <div class="form-group">
+                            <label for="smoke" class="form-label">Smoking Status <span class="required">*</span></label>
+                            <select id="smoke" name="smoke" class="form-control" required>
+                                <option value="0">No (Non-Smoker)</option>
+                                <option value="1">Yes (Active Smoker)</option>
+                            </select>
+                        </div>
+
+                        <!-- Alcohol -->
+                        <div class="form-group">
+                            <label for="alco" class="form-label">Alcohol Intake <span class="required">*</span></label>
+                            <select id="alco" name="alco" class="form-control" required>
+                                <option value="0">No / Occasional</option>
+                                <option value="1">Yes (Regular Intake)</option>
+                            </select>
+                        </div>
+
+                        <!-- Physical Activity -->
+                        <div class="form-group">
+                            <label for="active" class="form-label">Physical Activity <span class="required">*</span></label>
+                            <select id="active" name="active" class="form-control" required>
+                                <option value="1">Yes (Physically Active)</option>
+                                <option value="0">No (Sedentary)</option>
+                            </select>
+                        </div>
+
+                        <!-- Live Derived BMI Preview Box -->
+                        <div class="form-group bmi-preview-card">
+                            <label class="form-label">Derived BMI (Feature)</label>
+                            <div class="bmi-display">
+                                <span id="bmi-value">--.-</span> <span class="bmi-unit">kg/m²</span>
+                            </div>
+                            <div class="bmi-status" id="bmi-category">Enter height & weight</div>
+                            <span class="form-hint">BMI = weight / (height/100)²</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Global Form Alert Message -->
+                    <div id="form-global-alert" class="alert alert-danger hidden"></div>
+
+                    <div class="form-footer">
+                        <button type="submit" class="btn btn-primary btn-lg" id="btn-submit">
+                            <span class="btn-text">Run Model Assessment</span>
+                            <span class="spinner hidden" id="submit-spinner"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Risk Screening Result Section -->
+        <section id="result-section" class="section-container hidden">
+            <div class="section-header">
+                <h2 class="section-title">Cardiovascular Risk Screening Result</h2>
+                <p class="section-desc">Model classification output based on trained ML parameters.</p>
+            </div>
+
+            <div class="card result-card" id="result-card">
+                
+                <div class="result-header">
+                    <div class="result-badge-container">
+                        <span class="result-badge" id="res-badge">Low Risk</span>
+                        <div class="result-timestamp" id="res-timestamp">--</div>
+                    </div>
+                    
+                    <div class="result-score-box">
+                        <div class="score-number" id="res-score">0.0%</div>
+                        <div class="score-label">Model Probability Score</div>
+                    </div>
+                </div>
+
+                <!-- Progress Gauge Bar -->
+                <div class="gauge-container">
+                    <div class="gauge-bar-bg">
+                        <div class="gauge-bar-fill" id="res-gauge-fill" style="width: 0%;"></div>
+                    </div>
+                    <div class="gauge-ticks">
+                        <span>0% (Low)</span>
+                        <span>40% (Moderate)</span>
+                        <span>65% (High)</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+
+                <!-- Parameter Summary Grid -->
+                <div class="summary-section">
+                    <h3 class="summary-title">Entered Parameter Summary</h3>
+                    <div class="summary-grid" id="res-summary-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Personal Awareness Guidance -->
+                <div class="awareness-guidance-box">
+                    <h3 class="guidance-title">💡 Personalized Health Awareness Recommendations</h3>
+                    <ul class="guidance-list" id="res-guidance-list">
+                        <!-- Loaded dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Technical Model Reference -->
+                <div class="model-reference-box">
+                    <span>Selected ML Model: <strong id="res-model-name">XGBoost</strong></span> |
+                    <span>Validation F1-Score: <strong id="res-model-f1">72.13%</strong></span>
+                </div>
+
+                <!-- Actions Bar -->
+                <div class="result-actions">
+                    <button type="button" class="btn btn-primary" id="btn-download-pdf">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download PDF Assessment Report
+                    </button>
+                    <a href="#screening" class="btn btn-outline" id="btn-new-screening">Perform New Assessment</a>
+                </div>
+
+                <!-- Mandatory Disclaimer -->
+                <div class="result-disclaimer">
+                    <strong>Medical Disclaimer:</strong> This screening result is generated by a machine learning model based on statistically correlated physiological features. It is intended solely for personal awareness and preliminary screening. It does not constitute medical advice, diagnosis, or clinical evaluation. Please consult a licensed medical doctor for clinical advice.
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Model Information Section -->
+        <section id="models" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Machine Learning Model Performance</h2>
+                <p class="section-desc">Actual evaluation metrics calculated on the 20% test dataset (13,728 records).</p>
+            </div>
+
+            <div class="card model-info-card">
+                <div class="table-responsive">
+                    <table class="table" id="metrics-table">
+                        <thead>
+                            <tr>
+                                <th>Model Name</th>
+                                <th>Accuracy</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1-Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metrics-tbody">
+                            <tr><td colspan="6">Loading model evaluation metrics from backend...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pipeline-explainer">
+                    <h3>ML Pipeline Specifications</h3>
+                    <div class="pipeline-steps-grid">
+                        <div class="pipeline-step">
+                            <div class="step-num">1</div>
+                            <div class="step-text"><strong>Data Cleaning:</strong> Dropped 1,363 unrealistic BP (e.g. ap_hi &gt; 240, ap_hi &lt; ap_lo) and outlier height/weight records.</div>
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-num">2</div>
+                            <div class="step-text"><strong>Preprocessing:</strong> Converted age from days to years and calculated derived BMI feature ($BMI = kg/m^2$).</div>
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-num">3</div>
+                            <div class="step-text"><strong>Feature Scaling:</strong> Applied fitted StandardScaler to all 12 input features.</div>
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-num">4</div>
+                            <div class="step-text"><strong>Model Selection:</strong> Automated export of the best model based on F1-Score (XGBoost Classifier).</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment History Section -->
+        <section id="history" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Assessment History</h2>
+                <p class="section-desc">Locally stored screening records (SQLite Database).</p>
+            </div>
+
+            <div class="card history-card">
+                <div class="history-actions-bar">
+                    <button class="btn btn-outline btn-sm" id="btn-refresh-history">Refresh History</button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table" id="history-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date & Time</th>
+                                <th>Age</th>
+                                <th>BP (ap_hi/ap_lo)</th>
+                                <th>BMI</th>
+                                <th>Risk Score</th>
+                                <th>Screening Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                            <tr><td colspan="7">No history records loaded. Click Refresh History.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Health Awareness Section -->
+        <section id="awareness" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Cardiovascular Health Awareness</h2>
+                <p class="section-desc">Educational insights on key physiological indicators and risk prevention.</p>
+            </div>
+
+            <div class="awareness-grid">
+                <div class="awareness-card">
+                    <div class="awareness-icon">🫀</div>
+                    <h3>Blood Pressure Ranges</h3>
+                    <p>Systolic &amp; Diastolic pressure indicate arterial tension. Normal is &lt;120/80 mmHg. Consistent readings above 130/80 mmHg indicate hypertension stage 1.</p>
+                </div>
+
+                <div class="awareness-card">
+                    <div class="awareness-icon">🩸</div>
+                    <h3>Cholesterol &amp; Glucose</h3>
+                    <p>Elevated blood cholesterol leads to plaque accumulation in coronary arteries. High fasting glucose impairs vascular flexibility and metabolic health.</p>
+                </div>
+
+                <div class="awareness-card">
+                    <div class="awareness-icon">⚖️</div>
+                    <h3>Healthy Weight &amp; BMI</h3>
+                    <p>Maintaining a BMI between 18.5 and 24.9 kg/m² reduces cardiac workload and lowers systemic inflammation.</p>
+                </div>
+
+                <div class="awareness-card">
+                    <div class="awareness-icon">🏃</div>
+                    <h3>Lifestyle &amp; Exercise</h3>
+                    <p>At least 150 minutes of moderate aerobic exercise per week along with smoking cessation significantly cuts long-term cardiovascular risk.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <strong>SmartHeart Prototype</strong> • College VSP/CSP Project (Zeroth Review)
+            </div>
+            <div class="footer-note">
+                Trained on Kaggle Cardiovascular Disease Dataset (~70k records). Real ML predictions powered by Python Flask REST API.
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

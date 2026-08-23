@@ -1,0 +1,20 @@
+# Python Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+
+# Byte-compiled / Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data & SQLite Database
+*.db
+backend/smartheart.db
+
+# OS / IDE generated files
+.DS_Store
+.vscode/
+.idea/
+*.log
